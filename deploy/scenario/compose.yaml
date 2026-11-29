@@ -1,0 +1,54 @@
+services:
+  db:
+    image: ${POSTGRES_IMAGE:?Run scripts/lock-images.sh first}
+    environment:
+      POSTGRES_DB: wiki
+      POSTGRES_USER: wiki
+      POSTGRES_PASSWORD_FILE: /run/secrets/database_password
+    secrets: [database_password]
+    volumes: [database:/var/lib/postgresql/data]
+    networks: [application]
+    restart: unless-stopped
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U wiki -d wiki']
+      interval: 3s
+      timeout: 3s
+      retries: 30
+    security_opt: [no-new-privileges:true]
+  wiki:
+    image: ${WIKI_IMAGE:?Run scripts/lock-images.sh first}
+    environment:
+      DB_TYPE: postgres
+      DB_HOST: ${WIKI_DB_HOST:-db}
+      DB_PORT: '5432'
+      DB_USER: wiki
+      DB_NAME: wiki
+      DB_PASS_FILE: /run/secrets/database_password
+    secrets: [database_password]
+    volumes:
+      - ${LANE_DIR:?}/wiki-config.yml:/wiki/config.yml:ro
+      - wiki_data:/wiki/data
+    networks: [application]
+    depends_on:
+      db: {condition: service_healthy}
+    restart: unless-stopped
+    security_opt: [no-new-privileges:true]
+  proxy:
+    image: ${NGINX_IMAGE:?Run scripts/lock-images.sh first}
+    ports: ['127.0.0.1:${PROXY_PORT:?}:8080']
+    volumes:
+      - ${LANE_DIR:?}/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    networks: [application, ingress]
+    depends_on: [wiki]
+    restart: unless-stopped
+    security_opt: [no-new-privileges:true]
+networks:
+  application:
+    internal: true
+  ingress:
+volumes:
+  database:
+  wiki_data:
+secrets:
+  database_password:
+    file: ${LANE_DIR:?}/database-password

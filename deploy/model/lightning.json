@@ -1,0 +1,13 @@
+{
+  "model_id": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4",
+  "revision": "bee7596271d1495f6992ae224aefde4410e816b8",
+  "draft_id": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4-DSpark",
+  "draft_revision": "6d127b50ecd98562cea85d0087680b7d86091fb0",
+  "image": "vllm/vllm-openai@sha256:1c8e60a0841b333c700488cb029d3664807249da0c071e862191b00fe34b228c",
+  "architecture": "aarch64",
+  "max_model_len": 65536,
+  "max_num_seqs": 3,
+  "gpu_memory_utilization": 0.55,
+  "speculative_tokens": 3,
+  "enable_thinking": false
+}

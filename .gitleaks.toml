@@ -1,0 +1,21 @@
+[extend]
+useDefault = true
+
+[[rules]]
+id = "brev-connect-api-key"
+description = "Brev Connect API credential"
+regex = '''\bbak-[A-Za-z0-9_-]{20,}'''
+keywords = ["bak-"]
+
+[[rules]]
+id = "nvidia-build-api-key"
+description = "NVIDIA hosted inference API credential"
+regex = '''\bnvapi-[A-Za-z0-9_-]{20,}'''
+keywords = ["nvapi-"]
+
+[[rules]]
+id = "brev-connect-registration-token"
+description = "Brev Connect registration capability in a command"
+regex = '''--registration-token[\s="']+([a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12})'''
+secretGroup = 1
+keywords = ["--registration-token"]

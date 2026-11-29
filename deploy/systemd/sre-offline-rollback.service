@@ -1,0 +1,6 @@
+[Unit]
+Description=Restore WAN after temporary SRE qualification
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/libexec/sre-offline-qualification off

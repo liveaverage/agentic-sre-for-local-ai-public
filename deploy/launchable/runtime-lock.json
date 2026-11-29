@@ -1,0 +1,13 @@
+{
+  "nemoclaw_commit": "3554955b1c11411e4887ea7c5f7c3392dae264e2",
+  "nemoclaw_version": "0.0.142",
+  "openshell_version": "0.0.116",
+  "node_version": "24.16.0",
+  "node_arm64_sha256": "524659219d6a207a7400f2bde15d19ba060ffbe0d32a8643319ad67e3bb64c78",
+  "toolkit_package_version": "1.18.2-1",
+  "openshell_assets": {
+    "openshell-aarch64-unknown-linux-musl.tar.gz": "7a949c48d1e000cd280869eea1e203e24816b9cfefc575b68a8b72b939cb3f43",
+    "openshell-gateway-aarch64-unknown-linux-gnu.tar.gz": "292c379193a339220234ffea585350901468bb8f4076e2076bc074e8ed18974b",
+    "openshell-sandbox-aarch64-unknown-linux-musl.tar.gz": "959d9a88270e0336f04342560df750591da603424d0a9bfb481ee29670342557"
+  }
+}

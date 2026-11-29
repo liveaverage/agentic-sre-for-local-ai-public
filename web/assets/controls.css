@@ -1,0 +1,55 @@
+:root {
+  --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+
+.nv-button,
+.nv-input {
+  border: 1px solid #465650;
+  border-radius: 7px;
+  color: #eef6f3;
+  background: #17201d;
+  min-height: 38px;
+  padding: .55rem .8rem;
+}
+
+.nv-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4em;
+  font-weight: 650;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.nv-button.primary {
+  color: #08231e;
+  background: #67dac6;
+  border-color: #67dac6;
+}
+
+.nv-button.secondary:hover:not(:disabled) {
+  background: #21302a;
+  border-color: #82a699;
+}
+
+.nv-button.primary:hover:not(:disabled) {
+  background: #9ce8db;
+}
+
+.nv-button.small {
+  min-height: 32px;
+  padding: .35rem .65rem;
+}
+
+.nv-button:disabled {
+  opacity: .55;
+  cursor: default;
+}
+
+.nv-button:focus-visible,
+.nv-input:focus-visible {
+  outline: 2px solid #9ce8db;
+  outline-offset: 3px;
+}

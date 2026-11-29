@@ -1,0 +1,16 @@
+[Unit]
+Description=Temporary SRE qualification WAN filter
+DefaultDependencies=no
+After=local-fs.target sre-offline-rollback.timer
+Requires=sre-offline-rollback.timer
+Before=network-pre.target shutdown.target
+Wants=network-pre.target
+Conflicts=shutdown.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/libexec/sre-offline-qualification on
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

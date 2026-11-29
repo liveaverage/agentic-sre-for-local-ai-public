@@ -1,0 +1,22 @@
+[Unit]
+Description=Nemotron 3.5 Lightning NVFP4 local SRE inference
+After=network-online.target docker.service
+Requires=docker.service
+StartLimitIntervalSec=900
+StartLimitBurst=2
+
+[Service]
+Type=simple
+User=@USER@
+Group=@GROUP@
+WorkingDirectory=@ROOT@
+ExecStart=/bin/bash @ROOT@/scripts/serve-lightning.sh
+ExecStop=-/usr/bin/docker stop -t 60 sre-lightning-model
+Restart=on-failure
+RestartSec=15
+TimeoutStartSec=0
+TimeoutStopSec=90
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

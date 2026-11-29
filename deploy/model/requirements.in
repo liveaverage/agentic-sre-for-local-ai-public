@@ -1,0 +1,4 @@
+# Download tooling only; isolated from the demo controller's dependency environment.
+huggingface-hub==1.1.5
+# Retain the CLI API expected by this hub release; newer typer-slim is a different wrapper.
+typer-slim==0.20.0

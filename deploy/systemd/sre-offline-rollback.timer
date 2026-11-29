@@ -1,0 +1,14 @@
+[Unit]
+Description=Automatic WAN restoration for SRE qualification
+DefaultDependencies=no
+After=local-fs.target
+Before=shutdown.target
+Conflicts=shutdown.target
+
+[Timer]
+OnActiveSec=12min
+AccuracySec=1s
+Unit=sre-offline-rollback.service
+
+[Install]
+WantedBy=timers.target

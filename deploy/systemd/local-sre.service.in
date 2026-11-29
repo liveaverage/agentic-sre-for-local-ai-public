@@ -1,0 +1,20 @@
+[Unit]
+Description=Agentic SRE for Local AI booth controller
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=simple
+User=@USER@
+WorkingDirectory=@ROOT@
+EnvironmentFile=-@ROOT@/.state/service.env
+ExecStart=@ROOT@/scripts/start.sh
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=45
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
