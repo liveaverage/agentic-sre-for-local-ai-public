@@ -239,3 +239,6 @@ body:has(.approval-dialog[open]){overflow:hidden}
 .phone-page .completion-activity{margin:18px 0 0;padding:0;border-top:0}
 .phone-page #completion-events{display:block;height:auto;max-height:none;overflow:visible;margin:0;padding:14px 12px 4px;scroll-behavior:auto}
 .phone-page .evidence-transcript .chat-message{flex-shrink:0;animation:none}
+
+/* The neutral project mark is square rather than a wide wordmark. */
+.masthead .brand>img,.phone-header .brand>img{width:32px;height:32px;object-fit:contain;flex-shrink:0}
