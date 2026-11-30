@@ -152,6 +152,22 @@ class FlowMotion {
 }
 
 
+// Effective endpoint data is separate from this demo's fixed host-side wiring guide.
+function investigationAccess(policy, laneId){
+  const rules=policy?.network_policies||{};
+  const endpoint=name=>(rules[name]?.endpoints||[]).map(e=>`${e.host}:${e.port}${e.path||''}`).join(' · ')||'Not granted by the effective policy';
+  const lane=/^lane-[1-3]$/.test(laneId||'')?laneId:null;
+  const namespace=lane?'sre-'+lane:'sre-lane-N (assigned incident)';
+  const target=lane?'sre-'+lane:'sre-lane-N';
+  const prefix=`kubectl --namespace ${target}`;
+  return {mcp:endpoint('mcp_bridge_sre'),model:endpoint('native_hosted_inference'),alias:endpoint('managed_inference'),namespace,
+    page:lane?`HTTPX GET http://127.0.0.1:${18180+(Number(lane.slice(-1))-1)*10}/en/operations/network-equipment-maintenance`:'HTTPX GET to the assigned scenario’s loopback portal forward',
+    pods:`${prefix} get pods -l app=wiki -o json`,
+    proxy:`${prefix} exec -i --pod-running-timeout=2s deployment/proxy -- cat /etc/nginx/conf.d/default.conf`,
+    database:`${prefix} exec -i --pod-running-timeout=2s deployment/db -- pg_isready -U wiki -d wiki`,
+    logs:`${prefix} logs deployment/wiki --tail=50`};
+}
+
 // Presentation only: every non-comment line remains the gateway's sanitized YAML.
 function commentedPolicy(yaml){
   const comments={
@@ -179,7 +195,7 @@ function commentedPolicy(yaml){
 }
 
 class PolicyView {
-  constructor(base){this.base=base;this.pending=null;this.annotated=true;this.yaml='';$('refresh-policy').onclick=()=>this.load();$('policy-annotations').onclick=()=>{this.annotated=!this.annotated;this.renderYaml();};}
+  constructor(base,context=()=>({})){this.base=base;this.context=context;this.pending=null;this.annotated=true;this.yaml='';$('refresh-policy').onclick=()=>this.load();$('policy-annotations').onclick=()=>{this.annotated=!this.annotated;this.renderYaml();};}
   renderYaml(){
     text('policy-yaml',this.annotated?commentedPolicy(this.yaml):this.yaml);
     text('policy-source-label',this.annotated?'Effective policy · commented YAML':'Effective policy · raw sanitized YAML');
@@ -205,6 +221,11 @@ class PolicyView {
     text('policy-sandbox',p.sandbox);text('policy-gateway',p.gateway);
     text('policy-retrieved',new Date(p.fetched_at*1000).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'})+(p.cached?' · cached up to 5 sec':''));
     text('policy-hash',p.gateway_hash);text('policy-config-revision',p.config_revision);
+    const access=investigationAccess(p.policy,this.context()?.laneId);
+    for(const [id,key] of [['policy-mcp-route','mcp'],['policy-model-route','model'],['policy-managed-route','alias'],
+      ['policy-incident-namespace','namespace'],['policy-check-http','page'],['policy-check-pods','pods'],
+      ['policy-check-proxy','proxy'],['policy-check-database','database'],['policy-check-logs','logs']])text(id,access[key]);
+    text('policy-agent-route',p.sandbox);
     const destinations=$('policy-destinations');destinations.replaceChildren();
     for(const endpoint of p.destinations||[]){
       const item=node('li');item.append(node('code',`${endpoint.host}:${endpoint.port}`),node('span',`${endpoint.protocol} · ${endpoint.enforcement}`));destinations.append(item);
@@ -223,7 +244,7 @@ class PolicyView {
 let selected='lane-1', follow=true, lastQR='', lastPreview='', lastState=null, previousAt=0, focusedComponent=null;
 const seen=new Set(), monitorBase=location.pathname.replace(/\/$/,'');
 const flow=new FlowMotion($('topology'),$('flow-caption'));
-const policyView=new PolicyView(monitorBase);
+const policyView=new PolicyView(monitorBase,()=>({laneId:selected}));
 const sprite='/assets/icons/booth.svg#i-';
 const graphLabels={proxy:{ok:'NGINX uses the expected application port.',fault:'NGINX points at the wrong application port.'},wiki:{ok:'Wiki.js uses the expected database address.',fault:'Wiki.js uses a different database address.'},database:{ok:'PostgreSQL is available.',fault:'PostgreSQL is not ready.'}};
 function icon(name,className='ui-icon'){

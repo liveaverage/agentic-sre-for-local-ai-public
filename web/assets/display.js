@@ -4,7 +4,7 @@ import {PolicyView} from './policy-view.js';
 let selected='lane-1', follow=true, lastQR='', lastPreview='', lastState=null, previousAt=0, focusedComponent=null;
 const seen=new Set(), monitorBase=location.pathname.replace(/\/$/,'');
 const flow=new FlowMotion($('topology'),$('flow-caption'));
-const policyView=new PolicyView(monitorBase);
+const policyView=new PolicyView(monitorBase,()=>({laneId:selected}));
 const sprite='/assets/icons/booth.svg#i-';
 const graphLabels={proxy:{ok:'NGINX uses the expected application port.',fault:'NGINX points at the wrong application port.'},wiki:{ok:'Wiki.js uses the expected database address.',fault:'Wiki.js uses a different database address.'},database:{ok:'PostgreSQL is available.',fault:'PostgreSQL is not ready.'}};
 function icon(name,className='ui-icon'){

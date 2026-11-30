@@ -278,3 +278,15 @@ body:has(.approval-dialog[open]){overflow:hidden}
 .learning-pending-icon{width:100px;max-width:100%;aspect-ratio:1;display:grid;place-items:center;border:1px solid #2c3922;border-radius:9px;background:#162010}
 .learning-pending-icon svg{width:48px;height:48px;stroke:#789361;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .explore-footer .explore-pending strong{color:#a1b393}.explore-footer .explore-pending>span:last-child{font-size:10px;color:#839576}
+
+.policy-investigation{margin:16px 0 20px;padding:16px;border:1px solid #40552f;border-radius:12px;background:#10190e}
+.policy-investigation>h3{font-size:17px;color:#d8efc5}.policy-investigation>.policy-note{margin:8px 0 14px}
+.policy-access-routes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.policy-access-routes>div{padding:12px;border:1px solid #303e27;border-radius:9px;background:#182211}
+.policy-access-routes strong{display:block;font-size:12px;color:#cbe6b5;margin-bottom:7px}.policy-access-routes>div>code{display:block;font-size:12px;color:#a7db73;overflow-wrap:anywhere}
+.policy-access-routes p{font-size:11px;color:#afbea5;line-height:1.6;margin-top:8px}.policy-access-routes p code{font-size:10px;overflow-wrap:anywhere}
+.policy-tool-guide{margin:14px 0 0;display:grid;gap:0}.policy-tool-guide>div{display:grid;grid-template-columns:190px minmax(0,1fr);gap:14px;padding:11px 0;border-top:1px solid #2b3822}
+.policy-tool-guide dt code{font-size:12px;color:#b8e68d}.policy-tool-guide dd{margin:0;font-size:12px;line-height:1.6;color:#c4cebc}
+.policy-host-checks{border-top:1px solid #35432a;margin-top:5px;padding-top:12px;font-size:12px;line-height:1.65;color:#bac8b0}
+.policy-host-checks summary{cursor:pointer;color:#d2e5c3;font-weight:600}.policy-host-checks p{margin-top:12px}.policy-host-checks ol{margin:12px 0;padding-left:22px}.policy-host-checks li{margin:12px 0}.policy-host-checks li>code{display:block;margin:5px 0;color:#bbdf9f;font-size:11px;overflow-wrap:anywhere;white-space:normal}.policy-host-checks li>span{display:block;color:#9ead94;font-size:11px}
+@media(max-width:760px){.policy-access-routes{grid-template-columns:1fr}.policy-tool-guide>div{grid-template-columns:1fr;gap:5px}.policy-investigation{padding:12px}}
