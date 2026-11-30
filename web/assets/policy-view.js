@@ -1,7 +1,39 @@
 import {$,text,show,node,api} from './common.js';
 
+// Presentation only: every non-comment line remains the gateway's sanitized YAML.
+export function commentedPolicy(yaml){
+  const comments={
+    filesystem_policy:['# FILE ACCESS: listed runtime paths may be read; listed workspace paths may be written.', '# These are sandbox paths, not a grant to read the Spark host filesystem.'],
+    landlock:['# FILESYSTEM ENFORCEMENT: compatibility depends on this host kernel.', '# best_effort is a compatibility setting, not proof that every denial path was tested.'],
+    network_policies:['# NETWORK ACCESS: only the destinations, calling binaries and API operations listed below are granted.', '# There is no general Internet grant. A binary listed here is an egress rule, not a general shell-tool grant.', '# Local inference routing and the private MCP bridge are separate from the attendee web route.'],
+    process:['# PROCESS IDENTITY: the agent runs as the unprivileged sandbox user and group.', '# This section sets identity; it is not an executable-command allowlist.'],
+  };
+  const lines=['# DISPLAY COMMENTS added by the demo UI; the gateway policy itself is unchanged.',
+    '# Hermes exposes only inspect_portal, read_recovery_knowledge and propose_repair in this demo.',
+    '# The separate broker validates incident ownership; the controller requires single-use human approval for repairs.',
+    '# OpenShell isolation, agent tool selection and application authorization are separate controls.',''];
+  for(const line of yaml.split('\n')){
+    const top=/^([a-z_]+):/.exec(line)?.[1];
+    if(comments[top])lines.push(...comments[top]);
+    if(/^  read_only:/.test(line))lines.push('  # Read-only runtime/configuration paths inside the sandbox.');
+    if(/^  read_write:/.test(line))lines.push('  # Writes are limited to the listed sandbox and temporary/device paths.');
+    if(/^  include_workdir:/.test(line))lines.push('  # Also include the sandbox working directory, not arbitrary host directories.');
+    if(/^  mcp_bridge_sre:/.test(line))lines.push('  # Private SRE tool bridge. MCP protocol methods do not grant arbitrary Kubernetes or shell access.', '  # Tool names, arguments and run authority are independently checked by the broker.');
+    if(/^  managed_inference:/.test(line))lines.push('  # Managed inference alias. The provider configuration determines the backing model endpoint.');
+    if(/^  native_hosted_inference:/.test(line))lines.push('  # "hosted" is this integration rule name; inspect the destination below to determine locality.');
+    lines.push(line);
+  }
+  return lines.join('\n');
+}
+
 export class PolicyView {
-  constructor(base){this.base=base;this.pending=null;$('refresh-policy').onclick=()=>this.load();}
+  constructor(base){this.base=base;this.pending=null;this.annotated=true;this.yaml='';$('refresh-policy').onclick=()=>this.load();$('policy-annotations').onclick=()=>{this.annotated=!this.annotated;this.renderYaml();};}
+  renderYaml(){
+    text('policy-yaml',this.annotated?commentedPolicy(this.yaml):this.yaml);
+    text('policy-source-label',this.annotated?'Effective policy · commented YAML':'Effective policy · raw sanitized YAML');
+    text('policy-annotations',this.annotated?'Show raw YAML':'Show commented YAML');
+    $('policy-annotations').setAttribute('aria-pressed',String(this.annotated));
+  }
   async load(){
     if(this.pending)return this.pending;
     show('policy-content',false);show('policy-error',false);show('policy-loading');
@@ -32,7 +64,7 @@ export class PolicyView {
     const process=p.policy.process||{};
     text('policy-process-user',process.run_as_user||'Not specified');text('policy-process-group',process.run_as_group||'Not specified');
     text('policy-landlock',p.policy.landlock?.compatibility||'Not specified');
-    text('policy-yaml',p.yaml);text('policy-redactions',p.redacted_fields?.length?'Credential and provider-binding fields are withheld in this display.':'No credential-bearing fields were included.');
+    this.yaml=p.yaml;this.renderYaml();text('policy-redactions',p.redacted_fields?.length?'Credential and provider-binding fields are withheld in this display.':'No credential-bearing fields were included.');
     show('policy-content');
   }
 }

@@ -1,4 +1,5 @@
 import {$,text,show,node,api,error,conversation,followConversation} from './common.js';
+import {setupQrScanner} from './qr-scanner.js';
 const incidentHistoryStorage='sre.completed-incidents.v1';
 const incidentIds=['database_address','proxy_port','database_stopped'];
 function readIncidentHistory(){
@@ -37,6 +38,11 @@ else try{
 let csrf='', proposalId='', joined=false, stopped=false, polling=false, acting=false;
 let approvalUntil=0, shownProposalId='', acceptedProposalId='';
 const approvalDialog=$('phone-proposal');
+const qrScanner=setupQrScanner({dialog:$('qr-scanner'),video:$('qr-camera'),status:$('qr-scan-status'),
+  photo:$('qr-photo'),photoButton:$('qr-photo-button'),cameraButton:$('qr-camera-button'),
+  closeButton:$('close-qr-scanner'),buttons:[$('scan-booth-qr-again')],
+  checkInvitation:key=>api('/api/invitation/check',{method:'POST',body:{key}}),
+  navigate:target=>location.assign(target)});
 function clearApproval(){
   proposalId='';approvalUntil=0;
   show('approval-activity',false);show('review-approval-top',false);
@@ -55,7 +61,7 @@ approvalDialog.addEventListener('cancel',event=>{event.preventDefault();dismissA
 approvalDialog.addEventListener('click',event=>{if(event.target===approvalDialog)dismissApproval();});
 approvalDialog.addEventListener('close',()=>{if(proposalId&&!acting)$('review-approval').focus();});
 window.addEventListener('hashchange',()=>{if(new URLSearchParams(location.hash.slice(1)).has('key'))location.reload();});
-function view(id){for(const section of ['join-section','pending-section','active-section','ended-section'])show(section,section===id);}
+function view(id){if(id==='pending-section'||id==='active-section')qrScanner.close();for(const section of ['join-section','pending-section','active-section','ended-section'])show(section,section===id);}
 function incident(lane,scenario){return `${scenario?.title||'Service recovery'} incident`;}
 function clock(seconds){return `${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,'0')}`;}
 function ended(receipt,outcome){
@@ -86,7 +92,7 @@ async function prepareJoin(){
     await poll();
     if(!joined){
       text('phone-intro','A current booth invitation is required to join.');
-      invitationMessage('Scan the current QR code on the booth monitor. If you just completed Brev/NVIDIA sign-in, scan a fresh QR code again in the same browser.');
+      invitationMessage('Scan the current QR code on the booth monitor. Each invitation is single-use and expires quickly.');
     }
     return;
   }

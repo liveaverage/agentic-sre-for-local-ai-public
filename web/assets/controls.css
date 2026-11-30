@@ -24,18 +24,18 @@
 }
 
 .nv-button.primary {
-  color: #08231e;
-  background: #67dac6;
-  border-color: #67dac6;
+  color: #101608;
+  background: #76b900;
+  border-color: #76b900;
 }
 
 .nv-button.secondary:hover:not(:disabled) {
   background: #21302a;
-  border-color: #82a699;
+  border-color: #647b4a;
 }
 
 .nv-button.primary:hover:not(:disabled) {
-  background: #9ce8db;
+  background: #8fcd28;
 }
 
 .nv-button.small {
@@ -50,6 +50,6 @@
 
 .nv-button:focus-visible,
 .nv-input:focus-visible {
-  outline: 2px solid #9ce8db;
+  outline: 2px solid #8fcd28;
   outline-offset: 3px;
 }

@@ -63,10 +63,10 @@ test('an unclaimed scanned invitation survives refresh without entering the requ
   assert.equal(JSON.parse(refreshed.requests.find(r => r.url === '/api/invitation/check').options.body).key, key);
 });
 
-test('a missing invitation explains the secure-link rescan instead of showing a dead form', async () => {
+test('a missing invitation explains a fresh QR scan instead of showing a dead form', async () => {
   const page = await boot();
   assert.equal(page.element('join-form').hidden, true);
-  assert.match(page.element('invitation-status').textContent, /sign.in[\s\S]*scan[\s\S]*again/i);
+  assert.match(page.element('invitation-status').textContent, /scan[\s\S]*QR/i);
 });
 
 test('the server still decides whether a saved invitation has expired or been claimed', async () => {

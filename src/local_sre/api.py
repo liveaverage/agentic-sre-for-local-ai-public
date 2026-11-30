@@ -117,12 +117,14 @@ def create_apps(settings=None, runtime=None, agent=None, *, production=False):
                     "Cache-Control": "no-store",
                     "Referrer-Policy": "no-referrer",
                     "X-Content-Type-Options": "nosniff",
-                    "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+                    "Permissions-Policy": "camera=(self), microphone=(), geolocation=()" if request.app is public else "camera=(), microphone=(), geolocation=()",
                 }
             )
             response.headers.setdefault(
                 'Content-Security-Policy',
-                "default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; frame-src 'self' "
+                "default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; "
+                + ("img-src 'self' data: blob:; media-src 'self' blob:; " if request.app is public else "img-src 'self' data:; ")
+                + "connect-src 'self'; frame-src 'self' "
                 + previews + "; frame-ancestors 'self'; base-uri 'none'; form-action 'self'",
             )
             return response

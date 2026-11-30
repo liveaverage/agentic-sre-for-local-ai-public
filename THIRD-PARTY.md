@@ -11,3 +11,10 @@ governs its component. No model weights or upstream web asset binaries are store
 | OpenShell, NemoClaw, vLLM and Nemotron | Runtime pins in [the setup manifest](deploy/launchable/runtime-lock.json) and [model manifest](deploy/model/lightning.json). Review the upstream notices and model card before first setup. |
 
 The interface uses local system fonts and project icons. Product names identify compatible components.
+
+## QR decoding
+
+The attendee QR scanner serves jsQR 1.4.0 locally under the Apache-2.0 license.
+Source: https://github.com/cozmo/jsQR . The pinned npm archive integrity and file
+checksum are in `web/assets/lib/qr/source.json`, alongside the upstream license.
+Camera frames and selected photos are decoded in the attendee browser, without uploads.

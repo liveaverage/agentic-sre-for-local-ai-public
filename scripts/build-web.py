@@ -22,4 +22,9 @@ for name in ["display", "admin", "guest"]:
             raise ValueError('Unexpected policy view dependency')
         extra += '\n' + '\n'.join(policy[1:]).replace('export ', '')
         start = 3
+    if name == "guest":
+        if source[1] != "import {setupQrScanner} from './qr-scanner.js';":
+            raise ValueError("Unexpected guest QR scanner dependency")
+        extra = (root / 'qr-scanner.js').read_text().replace('export ', '')
+        start = 2
     (root / f"{name}.bundle.js").write_text("(()=>{\n" + common + "\n" + (extra + "\n" if extra else "") + "\n".join(source[start:]) + "\n})();\n")
