@@ -30,6 +30,31 @@ required for management.
 
 ## Saved Launchable on owned hardware
 
+The public [SRE on Local AI — DGX Spark Launchable](https://da.gd/sre-spark) is
+`env-3MqV2SFb0MqTr8rK22jI1WJYnWP`. Its two interface definitions are attendee HTTP 8088 and
+presenter HTTP 8089. The model and agent-tool interfaces are not published.
+
+**Install locally on your own Spark.** Brev currently requires a cloud hardware recommendation
+to save a Launchable, so the displayed GCP CPU instance is only a catalog placeholder. Do not
+use its cloud Deploy button: that hardware is unsupported by this Spark installer.
+Saving the template does not provision an instance.
+
+For a local-only installation, review the software notices, then run on a fresh Spark:
+
+```bash
+brev launch env-3MqV2SFb0MqTr8rK22jI1WJYnWP --local --approve \
+  --param SRE_ACCEPT_THIRD_PARTY_SOFTWARE=1 --param SRE_BREV_AUTO_LINKS=0
+```
+
+To create per-owner Brev links, use `--param SRE_BREV_AUTO_LINKS=1`, supply
+`--param SRE_BREV_AUTHORIZED_EMAILS=you@example.com`, and bind your own credential with
+`--param-secret SRE_BREV_API_KEY=<your-managed-secret-selector>`. The installer creates
+the links on the enrolled host; cloud port metadata is not applied by local launch.
+The source URL and revision are already pinned in the saved startup script.
+Publication and definition readback do not qualify a fresh end-to-end installation.
+
+### Authoring another copy
+
 In the [Brev console](https://brev.nvidia.com/launchables), use VM mode and the complete
 `deploy/launchable/public-setup.sh` file as the startup script. Define the following parameters:
 

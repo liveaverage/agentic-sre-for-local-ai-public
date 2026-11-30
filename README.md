@@ -71,6 +71,10 @@ The original procedure and an authenticated database read must pass before the d
 
 ## Install on Spark
 
+The public [Brev Launchable and local installation guide](deploy/launchable/README.md#saved-launchable-on-owned-hardware)
+is available at [da.gd/sre-spark](https://da.gd/sre-spark). Use `brev launch … --local`
+on your own Spark; its displayed cloud hardware is a required catalog placeholder.
+
 Use a supported DGX OS / Ubuntu 24.04 or 26.04 ARM64 image and a working GB10 driver, version R580 or
 newer. Start with at least 90 GiB available memory and 150 GiB free on the checkout, home and container
 filesystems. Use a non-root deployment account with noninteractive sudo and network access for first
